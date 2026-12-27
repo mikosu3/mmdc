@@ -12,8 +12,8 @@ class Video < ActiveRecord::Base
 
   paginates_per 10
 
-  def self.delete_by_ids(ids)
-    where(id: ids).update_all(is_show: false)
+  def self.delete_by_ids(ids, user_id)
+    where(id: ids, user_id: user_id).update_all(is_show: false)
   end
 
   # 1動画で使用したオブジェクト数

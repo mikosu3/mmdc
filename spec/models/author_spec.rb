@@ -65,6 +65,11 @@ RSpec.describe Author, type: :model do
       expect(@author.valid?).to eq(false)
     end
 
+    it 'urlに改行を挟んだ不正な文字列はNG' do
+      @author.url = "javascript:alert(1)//\nhttp://example.com/"
+      expect(@author.valid?).to eq(false)
+    end
+
     it 'urlがフォーマット違ったらNG' do
       @author.url = "a"
       expect(@author.valid?).to eq(false)

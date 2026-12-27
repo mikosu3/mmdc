@@ -5,8 +5,6 @@ class ApplicationController < ActionController::Base
 
   before_action :auth, :get_side_info
 
-  protect_from_forgery
-
   def login_required
 
     user = User.find_by_uid_and_auto_login_token(cookies.signed[:uid], cookies.signed[:auto_login_token])
@@ -47,7 +45,7 @@ class ApplicationController < ActionController::Base
 
   # ログインユーザーが管理者か
   def check_admin
-    unless current_user['is_admin'] then
+    unless current_user && current_user.is_admin
       redirect_to root_path
     end
   end

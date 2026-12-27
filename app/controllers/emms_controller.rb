@@ -72,7 +72,7 @@ class EmmsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_emm
-      @emm = Emm.find(params[:id])
+      @emm = Emm.joins(:video).where(videos: {is_show: true, user_id: get_user_id}).find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

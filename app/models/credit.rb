@@ -14,8 +14,8 @@ class Credit < ActiveRecord::Base
 
   validates :name, presence: true
   validates :name, length: { maximum: 100 }
-  validates :distribution, length: { maximum: 250 }, format: { with: /(^$)|(^(sm|im|td|nm)[0-9]+$)/ix, allow_blank: true }
-  validates :url, format: { with: /(^$)|(^(http|https):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(([0-9]{1,5})?\/.*)?$)/ix, allow_blank: true }, length: { maximum: 250 }
+  validates :distribution, length: { maximum: 250 }, format: { with: /(\A\z)|(\A(sm|im|td|nm)[0-9]+\z)/ix, allow_blank: true }
+  validates :url, format: { with: /(\A\z)|(\A(http|https):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(([0-9]{1,5})?\/.*)?\z)/ix, allow_blank: true }, length: { maximum: 250 }
   validates :description, length: { maximum: 255 }
 
   attr_accessor :updated_screen_name
