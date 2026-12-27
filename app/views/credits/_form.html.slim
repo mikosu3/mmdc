@@ -64,7 +64,7 @@
       .col-sm-10
         #updated_screen_name
           a href="https://twitter.com/#{@credit.updated_screen_name}"
-            img.image src="https://furyutei.work/gadget/twicon/#{@credit.updated_screen_name}"
+            = "@#{@credit.updated_screen_name}"
           br
           span.small= @credit.updated_at.strftime('%Y年%m月%d日 %H:%M:%S')
   .form-group

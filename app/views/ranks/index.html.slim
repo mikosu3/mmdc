@@ -12,11 +12,6 @@
         td.text-right
           = rank["rank"]
         td
-          | <img src="https://furyutei.work/gadget/twicon/
-          = rank['user'].screen_name
-          | /mini" class="img-rounded"> <a href="https://twitter.com/
-          = rank['user'].screen_name
-          | " target="_blank">
-          = rank["user"].name
+          = link_to "#{rank['user'].name} (@#{rank['user'].screen_name})", "https://twitter.com/#{rank['user'].screen_name}", target: "_blank"
         td
           = number_to_currency rank["point"], :unit => 'pt'

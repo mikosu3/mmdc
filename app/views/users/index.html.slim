@@ -52,7 +52,7 @@
           - if user.is_ban
             p.label.label-danger
               | BAN
-          = link_to  user.screen_name, "https://twitter.com/#{user.screen_name}", target: "_blank"
+          = link_to "@#{user.screen_name}", "https://twitter.com/#{user.screen_name}", target: "_blank"
         td
           = link_to user.name, edit_user_path(user)
         td
