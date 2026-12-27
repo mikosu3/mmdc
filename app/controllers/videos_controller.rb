@@ -82,7 +82,7 @@ class VideosController < ApplicationController
   
   # 一括削除
   def destroy_all
-    Video.delete_by_ids(params["ids"])
+    Video.delete_by_ids(params["ids"], get_user_id)
     redirect_to(videos_url, notice: '動画情報を削除しました')
   end
   

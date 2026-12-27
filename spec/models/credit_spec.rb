@@ -51,6 +51,16 @@ RSpec.describe Credit, type: :model do
       expect(@credit.valid?).to eq(false)
     end
 
+    it 'distributionに改行を挟んだ不正な文字列はNG' do
+      @credit.distribution = "im9\n\"><script>alert(1)</script>"
+      expect(@credit.valid?).to eq(false)
+    end
+
+    it 'urlに改行を挟んだ不正な文字列はNG' do
+      @credit.url = "javascript:alert(1)//\nhttp://example.com/"
+      expect(@credit.valid?).to eq(false)
+    end
+
     it 'urlがフォーマット違ったらNG' do
       @credit.url = "a"
       expect(@credit.valid?).to eq(false)
